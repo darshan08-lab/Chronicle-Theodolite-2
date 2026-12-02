@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3a2614" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>G1107 – Chronicle Theodolite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ==================== MAIN MENU ==================== -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-backdrop-ornaments" aria-hidden="true">
+        <div class="compass-ring ring-1"></div>
+        <div class="compass-ring ring-2"></div>
+      </div>
+
+      <div class="manuscript-card menu-card page-turn-enter">
+        <div class="ornament-corner tl"></div>
+        <div class="ornament-corner tr"></div>
+        <div class="ornament-corner bl"></div>
+        <div class="ornament-corner br"></div>
+
+        <div class="emblem-crest" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="emblem-svg">
+            <circle cx="60" cy="60" r="52" fill="#6b1d2f" stroke="#ffd859" stroke-width="3"/>
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#d4a238" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M60 16 L60 104 M16 60 L104 60" stroke="rgba(255,216,89,0.35)" stroke-width="1.5"/>
+            <g transform="translate(60,60) rotate(-25)">
+              <rect x="-28" y="-7" width="56" height="14" rx="3" fill="#d4a238" stroke="#3a2614" stroke-width="2"/>
+              <rect x="24" y="-8" width="7" height="16" rx="1" fill="#fff3b8" stroke="#3a2614" stroke-width="1.5"/>
+            </g>
+            <circle cx="60" cy="60" r="10" fill="#ffd859" stroke="#3a2614" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <p class="folio-tag">CODEX MECHANICUS • G1107</p>
+        <h1 class="game-title">CHRONICLE THEODOLITE</h1>
+        <p class="game-subtitle">Survey the Chasms • Forge Golden Viaducts • Master the Third Turn</p>
+
+        <div class="menu-actions">
+          <button id="btn-continue" class="btn btn-primary btn-lg hidden" type="button">
+            Continue Journey <span id="continue-folio-badge" class="pill-sub"></span>
+          </button>
+          <button id="btn-start" class="btn btn-primary btn-lg" type="button">
+            Start Journey
+          </button>
+          <button id="btn-levels" class="btn btn-secondary" type="button">
+            Level Selection (15 Folios)
+          </button>
+          <div class="menu-row-2">
+            <button id="btn-howto" class="btn btn-secondary" type="button">How to Play</button>
+            <button id="btn-settings-menu" class="btn btn-secondary" type="button">Settings</button>
+          </div>
+          <button id="btn-credits" class="btn btn-ghost" type="button">Credits</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECTION ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="manuscript-card wide-card page-turn-enter">
+        <div class="screen-header">
+          <button id="btn-levels-back" class="btn btn-sm btn-secondary" type="button">← Menu</button>
+          <div>
+            <h2 class="screen-title">Illuminated Folios</h2>
+            <p class="screen-sub" id="levels-total-score">Total Chronicle Score: 0</p>
+          </div>
+          <div class="spacer"></div>
+        </div>
+        <div id="levels-grid" class="levels-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY ==================== -->
+    <section id="screen-howto" class="screen" aria-label="How to Play">
+      <div class="manuscript-card wide-card page-turn-enter">
+        <div class="screen-header">
+          <button id="btn-howto-back" class="btn btn-sm btn-secondary" type="button">← Back</button>
+          <h2 class="screen-title">Engineer's Primer</h2>
+          <div class="spacer"></div>
+        </div>
+        <div class="howto-grid">
+          <div class="howto-item">
+            <h3>1. Sight &amp; Aim the Theodolite</h3>
+            <p>Touch and drag the brass transit scope (or the aiming handle along the ray) to adjust the angle. Use the <strong>-0.5° / +0.5°</strong> vernier buttons for fine alignment.</p>
+          </div>
+          <div class="howto-item">
+            <h3>2. Construct Laser Viaducts</h3>
+            <p>Align the golden sight line cleanly with an unobstructed anchor. When aligned and resources are sufficient, tap <strong>ACTIVATE SEAL</strong> to build a permanent golden bridge.</p>
+          </div>
+          <div class="howto-item">
+            <h3>3. Every 3rd Activation Reverses Conveyors</h3>
+            <p>Every <strong>3rd successful activation</strong> automatically reverses all linked mechanical conveyors! Watch the <strong>Activations: X / 3</strong> counter carefully. Failed attempts never trigger reversals.</p>
+          </div>
+          <div class="howto-item">
+            <h3>4. Fading Marginalia Ink</h3>
+            <p>Ancient ink markings gradually fade. When an ink zone reaches <strong>0%</strong>, linked anchors become unavailable. Tap any fading ink zone (or <strong>Restore Ink</strong>) to spend 1 Restoration Ink.</p>
+          </div>
+          <div class="howto-item">
+            <h3>5. Resource Management</h3>
+            <p>Manage <strong>Golden Seals</strong>, <strong>Parchment Energy</strong>, <strong>Brass Components</strong>, <strong>Construction Materials</strong>, and <strong>Restoration Ink</strong>. Route physical cargo across viaducts into Vaults.</p>
+          </div>
+          <div class="howto-item">
+            <h3>6. Mobile Navigation</h3>
+            <p>Swipe on open parchment to pan the folio, pinch with two fingers (or use <strong>+ / Fit / -</strong>) to zoom, and tap another Theodolite to switch scopes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="manuscript-card medium-card page-turn-enter">
+        <div class="screen-header">
+          <button id="btn-settings-back" class="btn btn-sm btn-secondary" type="button">← Back</button>
+          <h2 class="screen-title">Chronicle Settings</h2>
+          <div class="spacer"></div>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>Sound Effects (SFX)</span>
+            <input id="opt-sfx-enabled" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>SFX Volume</span>
+            <input id="opt-sfx-volume" type="range" min="0" max="1" step="0.05" value="0.75" />
+          </label>
+          <label class="setting-row">
+            <span>Ambient Medieval Music</span>
+            <input id="opt-music-enabled" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>Music Volume</span>
+            <input id="opt-music-volume" type="range" min="0" max="1" step="0.05" value="0.45" />
+          </label>
+          <label class="setting-row">
+            <span>Vernier Aim Assist (Gentle Snap)</span>
+            <input id="opt-aim-assist" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>Show Folio Hints</span>
+            <input id="opt-show-hints" type="checkbox" checked />
+          </label>
+          <div class="setting-divider"></div>
+          <div class="setting-danger">
+            <button id="btn-reset-save" class="btn btn-danger btn-sm" type="button">Reset All Saved Progress</button>
+            <span id="reset-confirm-msg" class="muted-note"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CREDITS ==================== -->
+    <section id="screen-credits" class="screen" aria-label="Credits">
+      <div class="manuscript-card medium-card page-turn-enter">
+        <div class="screen-header">
+          <button id="btn-credits-back" class="btn btn-sm btn-secondary" type="button">← Menu</button>
+          <h2 class="screen-title">Scriptorium Credits</h2>
+          <div class="spacer"></div>
+        </div>
+        <div class="credits-body">
+          <p class="folio-tag">G1107 – CHRONICLE THEODOLITE</p>
+          <p>A Mobile-First 2D Illuminated Manuscript Puzzle &amp; Resource Management Game.</p>
+          <ul>
+            <li><strong>Engine &amp; Physics:</strong> Custom HTML5 Canvas 2D, Raycasting &amp; Conveyor Graph</li>
+            <li><strong>Audio:</strong> Procedural Web Audio API Medieval Synthesizer</li>
+            <li><strong>Input:</strong> Unified Pointer Events (Touch, Stylus, Mouse &amp; Pinch-Zoom)</li>
+            <li><strong>Persistence:</strong> LocalStorage Chronicle Progression System</li>
+          </ul>
+          <p class="muted-note">Crafted for smartphones, tablets, and desktop web browsers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen game-screen" aria-label="Gameplay">
+      <!-- Top Manuscript HUD -->
+      <header class="hud-top">
+        <div class="hud-row-main">
+          <div class="hud-left">
+            <button id="btn-pause" class="btn btn-hud-icon" type="button" aria-label="Pause Game">☰</button>
+            <div class="hud-level-pill">
+              <span id="hud-folio" class="hud-folio">FOLIO I</span>
+              <span id="hud-title" class="hud-level-name">The Brass Sight</span>
+            </div>
+          </div>
+
+          <div class="hud-resources" id="hud-resources">
+            <div class="res-pill" title="Golden Seals"><span class="res-dot seal"></span><span class="res-lbl">Seals</span><strong id="res-goldenSeals">0</strong></div>
+            <div class="res-pill" title="Parchment Energy"><span class="res-dot energy"></span><span class="res-lbl">Energy</span><strong id="res-parchmentEnergy">0</strong></div>
+            <div class="res-pill" title="Brass Components"><span class="res-dot brass"></span><span class="res-lbl">Brass</span><strong id="res-brassComponents">0</strong></div>
+            <div class="res-pill" title="Construction Materials"><span class="res-dot mat"></span><span class="res-lbl">Mat</span><strong id="res-materials">0</strong></div>
+            <div class="res-pill" title="Restoration Ink"><span class="res-dot ink"></span><span class="res-lbl">Ink</span><strong id="res-restorationInk">0</strong></div>
+          </div>
+
+          <div class="hud-right">
+            <button id="btn-mute-quick" class="btn btn-hud-icon" type="button" aria-label="Toggle Audio">🔊</button>
+            <button id="btn-restart-quick" class="btn btn-hud-icon" type="button" aria-label="Restart Level">↻</button>
+          </div>
+        </div>
+
+        <!-- Secondary Mechanics Status Strip -->
+        <div class="hud-row-status">
+          <div class="status-pill activation-pill" id="hud-activation-pill">
+            <span id="hud-activations-text">THEODOLITE ACTIVATIONS: 0 / 3</span>
+            <span id="hud-reversal-warning" class="reversal-badge hidden">NEXT ACTIVATION: CONVEYOR REVERSAL</span>
+          </div>
+          <div class="status-pill" id="hud-conveyor-pill">
+            <span>CONVEYORS:</span>
+            <strong id="hud-conveyor-dir">NONE</strong>
+          </div>
+          <div class="status-pill" id="hud-ink-pill">
+            <span>INK:</span>
+            <strong id="hud-ink-durability">100%</strong>
+          </div>
+          <div class="status-pill hidden" id="hud-timer-pill">
+            <span>HOURGLASS:</span>
+            <strong id="hud-timer">01:50</strong>
+          </div>
+        </div>
+
+        <!-- Objectives & Hint Bar -->
+        <div class="hud-objectives-bar">
+          <div id="hud-objectives" class="objectives-list"></div>
+          <button id="btn-toggle-hint" class="btn btn-tiny" type="button">Hint</button>
+        </div>
+        <div id="hud-hint-box" class="hint-banner hidden"></div>
+      </header>
+
+      <!-- Interactive Canvas Viewport -->
+      <div id="canvas-wrap" class="canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+        <div id="toast-banner" class="toast-banner hidden"></div>
+      </div>
+
+      <!-- Bottom Touch-Friendly Controls -->
+      <footer class="hud-bottom">
+        <div class="controls-left">
+          <div class="vernier-group" aria-label="Fine Angle Controls">
+            <button id="btn-angle-m5" class="btn btn-vernier" type="button">-5°</button>
+            <button id="btn-angle-m05" class="btn btn-vernier" type="button">-0.5°</button>
+            <span id="hud-angle-readout" class="angle-readout">0.0°</span>
+            <button id="btn-angle-p05" class="btn btn-vernier" type="button">+0.5°</button>
+            <button id="btn-angle-p5" class="btn btn-vernier" type="button">+5°</button>
+          </div>
+
+          <div class="utility-group">
+            <button id="btn-zoom-out" class="btn btn-util" type="button" aria-label="Zoom Out">−</button>
+            <button id="btn-zoom-fit" class="btn btn-util" type="button" aria-label="Fit Page">Fit</button>
+            <button id="btn-zoom-in" class="btn btn-util" type="button" aria-label="Zoom In">+</button>
+            <button id="btn-switch-theo" class="btn btn-util hidden" type="button">Switch Scope</button>
+            <button id="btn-restore-ink" class="btn btn-ink-action hidden" type="button">Restore Ink</button>
+          </div>
+        </div>
+
+        <div class="controls-right">
+          <div id="hud-sight-status" class="sight-status">Align sight with an anchor</div>
+          <button id="btn-activate-seal" class="btn btn-activate" type="button">
+            <span class="activate-title">ACTIVATE SEAL</span>
+            <span id="btn-activate-cost" class="activate-cost">Aim at anchor</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== OVERLAY MODALS ==================== -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <!-- Pause Modal -->
+      <div id="modal-pause" class="manuscript-card modal-card hidden">
+        <h2 class="screen-title">Chronicle Paused</h2>
+        <p id="pause-level-name" class="screen-sub"></p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+          <button id="btn-restart-modal" class="btn btn-secondary" type="button">Restart Folio</button>
+          <button id="btn-settings-pause" class="btn btn-secondary" type="button">Settings</button>
+          <button id="btn-levels-pause" class="btn btn-secondary" type="button">Level Selection</button>
+          <button id="btn-menu-pause" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- Level Completed Modal -->
+      <div id="modal-win" class="manuscript-card modal-card hidden">
+        <p class="folio-tag">FOLIO SEALED</p>
+        <h2 class="screen-title">Puzzle Completed!</h2>
+        <div id="win-stars" class="stars-row" aria-label="Rating">★★★</div>
+        <div id="win-stats" class="stats-grid"></div>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary" type="button">Next Folio →</button>
+          <button id="btn-replay-win" class="btn btn-secondary" type="button">Replay Folio</button>
+          <button id="btn-levels-win" class="btn btn-ghost" type="button">Level Selection</button>
+        </div>
+      </div>
+
+      <!-- Game Over Modal -->
+      <div id="modal-lose" class="manuscript-card modal-card hidden">
+        <p class="folio-tag danger-tag">EXPEDITION HALTED</p>
+        <h2 class="screen-title">Folio Failed</h2>
+        <p id="lose-reason" class="lose-reason"></p>
+        <div class="modal-actions">
+          <button id="btn-retry-lose" class="btn btn-primary" type="button">Restart Folio</button>
+          <button id="btn-levels-lose" class="btn btn-secondary" type="button">Level Selection</button>
+          <button id="btn-menu-lose" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
